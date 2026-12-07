@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="description" content="Lensa — chat AI dengan foto, ditenagai OpenCode. Unggah gambar dan minta AI menjelaskannya.">
+  <title>Lensa — Chat AI dengan Foto</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5.2-5.2a2 2 0 0 1 2.8 0L20 20"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.4-2.2A2 2 0 0 1 10.1 5h3.8a2 2 0 0 1 1.7.8L17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m13.5 7.5 3 3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9v4.5M12 16.8v.2"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Riwayat percakapan">
+      <div class="sidebar-head">
+        <a class="brand" href="/" id="brandHome" aria-label="Lensa, beranda">
+          <img src="/logo.svg" alt="" class="brand-mark" width="38" height="38">
+          <span class="brand-copy">
+            <span class="brand-name">lensa</span>
+            <span class="brand-sub">AI via OpenCode</span>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarCloseBtn" type="button" aria-label="Tutup menu">
+          <svg class="ic"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">
+        <svg class="ic"><use href="#i-plus"/></svg>
+        <span>Percakapan baru</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <div class="sidebar-label">
+        <span>Riwayat</span>
+        <button class="mini-icon-btn" id="refreshChatsBtn" type="button" title="Muat ulang riwayat" aria-label="Muat ulang riwayat">
+          <svg class="ic"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+
+      <nav class="chat-list" id="chatList"></nav>
+      <p class="sidebar-empty" id="sidebarEmpty" hidden>Belum ada percakapan.<br>Mulai dengan bertanya atau mengirim foto.</p>
+
+      <div class="sidebar-foot">
+        <button class="status-card" id="statusBtn" type="button" title="Status koneksi OpenCode">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-copy">
+            <strong id="statusTitle">Menghubungkan…</strong>
+            <small id="statusSub">OpenCode</small>
+          </span>
+          <svg class="ic status-chevron"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="about-link" id="aboutBtn" type="button">
+          <span>Tentang Lensa</span>
+          <span>v1.0.0</span>
+        </button>
+        <a class="about-link" id="downloadSiteBtn" href="/download">
+          <span>Download semua file</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </aside>
+
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Tutup menu" tabindex="-1"></button>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka riwayat" aria-expanded="false">
+          <svg class="ic"><use href="#i-menu"/></svg>
+        </button>
+        <img src="/logo.svg" alt="" class="topbar-logo" width="30" height="30">
+        <div class="topbar-title">
+          <div class="title-line">
+            <h1 id="chatTitle">Percakapan baru</h1>
+            <button class="icon-btn edit-title" id="renameBtn" type="button" title="Ganti judul" aria-label="Ganti judul" hidden>
+              <svg class="ic"><use href="#i-pencil"/></svg>
+            </button>
+          </div>
+          <div class="subline">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="chatMeta">Siap membantu</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="vision-pill" id="visionPill" hidden>
+            <svg class="ic"><use href="#i-image"/></svg>
+            Bisa foto
+          </span>
+          <label class="model-picker" for="modelSelect">
+            <span class="model-picker-label">Model</span>
+            <select id="modelSelect" aria-label="Pilih model AI">
+              <option value="">Memuat model…</option>
+            </select>
+            <svg class="ic chevron"><use href="#i-chevron"/></svg>
+          </label>
+          <button class="icon-btn danger-ghost" id="deleteChatBtn" type="button" title="Hapus percakapan" aria-label="Hapus percakapan" hidden>
+            <svg class="ic"><use href="#i-trash"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="banner" id="banner" hidden>
+        <svg class="ic banner-icon"><use href="#i-alert"/></svg>
+        <span id="bannerText"></span>
+        <button class="banner-action" id="bannerAction" type="button">Coba lagi</button>
+      </div>
+
+      <section class="messages" id="messages" aria-label="Percakapan">
+        <div class="empty-state" id="emptyState">
+          <div class="hero">
+            <div class="hero-orb">
+              <div class="hero-glow"></div>
+              <img src="/logo.svg" alt="" width="84" height="84">
+            </div>
+            <div class="hero-copy">
+              <div class="eyebrow"><span></span> AI + FOTO · OPENCODE</div>
+              <h2>Chat AI yang bisa <span class="grad-text">melihat fotomu.</span></h2>
+              <p>Tanya apa saja, tempel gambar, atau unggah foto untuk dianalisis. Model vision akan membaca isi gambarnya.</p>
+            </div>
+          </div>
+
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" type="button" data-photo-prompt="Jelaskan isi foto ini secara detail.">
+              <span class="sug-icon"><svg class="ic"><use href="#i-image"/></svg></span>
+              <span class="sug-copy"><strong>Jelaskan foto ini</strong><small>Unggah gambar, AI akan mendeskripsikannya.</small></span>
+              <svg class="ic sug-arrow"><use href="#i-send"/></svg>
+            </button>
+            <button class="suggestion" type="button" data-photo-prompt="Bacakan teks yang terlihat di foto ini.">
+              <span class="sug-icon"><svg class="ic"><use href="#i-camera"/></svg></span>
+              <span class="sug-copy"><strong>Bacakan teks di foto</strong><small>OCR dari foto dokumen, label, atau layar.</small></span>
+              <svg class="ic sug-arrow"><use href="#i-send"/></svg>
+            </button>
+            <button class="suggestion" type="button" data-photo-prompt="Buatkan caption media sosial yang menarik untuk foto ini.">
+              <span class="sug-icon"><svg class="ic"><use href="#i-spark"/></svg></span>
+              <span class="sug-copy"><strong>Buat caption dari foto</strong><small>Ide caption sesuai isi gambar.</small></span>
+              <svg class="ic sug-arrow"><use href="#i-send"/></svg>
+            </button>
+            <button class="suggestion" type="button" data-text-prompt="Bantu saya menulis email singkat yang sopan untuk meminta jadwal meeting.">
+              <span class="sug-icon"><svg class="ic"><use href="#i-plus"/></svg></span>
+              <span class="sug-copy"><strong>Tulis sesuatu</strong><small>Mulai dari email, ide, atau pertanyaan.</small></span>
+              <svg class="ic sug-arrow"><use href="#i-send"/></svg>
+            </button>
+          </div>
+
+          <div class="hero-foot">
+            <span class="hero-badge">PNG · JPG · WEBP · GIF</span>
+            <span>hingga 4 foto per pesan</span>
+            <span class="hero-dot">•</span>
+            <span>disarankan model <b>Bisa foto</b></span>
+          </div>
+        </div>
+
+        <div class="message-list" id="messageList"></div>
+
+        <div class="message assistant typing-message" id="typingRow" hidden>
+          <div class="avatar assistant-avatar"><img src="/logo.svg" alt="" width="22" height="22"></div>
+          <div class="bubble assistant-bubble typing-bubble">
+            <div class="typing-top">
+              <span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="typing-label" id="typingLabel">Menyiapkan jawaban…</span>
+            </div>
+            <div class="typing-sub" id="typingSub">AI sedang memproses pesanmu.</div>
+          </div>
+        </div>
+      </section>
+
+      <button class="scroll-bottom" id="scrollBottomBtn" type="button" title="Ke pesan terbaru" aria-label="Ke pesan terbaru" hidden>
+        <svg class="ic"><use href="#i-arrow-down"/></svg>
+      </button>
+
+      <footer class="composer-area">
+        <div class="composer-shell" id="composerShell">
+          <div class="drop-hint" id="dropHint">
+            <svg class="ic"><use href="#i-image"/></svg>
+            <strong>Lepaskan foto di sini</strong>
+            <span>PNG, JPG, WEBP, atau GIF</span>
+          </div>
+
+          <div class="image-tray" id="imageTray" hidden></div>
+
+          <div class="composer" id="composer">
+            <button class="icon-btn attach-btn" id="attachBtn" type="button" title="Lampirkan foto" aria-label="Lampirkan foto">
+              <svg class="ic"><use href="#i-image"/></svg>
+            </button>
+            <button class="icon-btn attach-btn camera-btn" id="cameraBtn" type="button" title="Ambil foto" aria-label="Ambil foto">
+              <svg class="ic"><use href="#i-camera"/></svg>
+            </button>
+            <textarea id="promptInput" rows="1" maxlength="50000" placeholder="Tanya apa saja, atau lampirkan foto…" aria-label="Pesan"></textarea>
+            <button class="send-btn" id="sendBtn" type="button" title="Kirim pesan" aria-label="Kirim pesan" disabled>
+              <svg class="ic"><use href="#i-send"/></svg>
+            </button>
+            <button class="send-btn stop-btn" id="stopBtn" type="button" title="Hentikan jawaban" aria-label="Hentikan jawaban" hidden>
+              <svg class="ic"><use href="#i-stop"/></svg>
+            </button>
+          </div>
+
+          <div class="composer-meta">
+            <span id="composerHint">Enter kirim · Shift+Enter baris baru</span>
+            <span id="visionHint" class="vision-hint" hidden>Model ini tidak bisa melihat foto.</span>
+          </div>
+        </div>
+        <p class="disclaimer">Lensa memakai OpenCode. AI bisa salah — periksa info penting.</p>
+      </footer>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close icon-btn" id="lightboxCloseBtn" type="button" aria-label="Tutup foto">
+      <svg class="ic"><use href="#i-close"/></svg>
+    </button>
+    <figure>
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/markdown.js" defer></script>
+  <script src="/images.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
