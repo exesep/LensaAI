@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lensa">
+  <defs>
+    <linearGradient id="g" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dcff72"/>
+      <stop offset="1" stop-color="#68e6b2"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientTransform="translate(22 16) rotate(48) scale(62)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171d16"/>
+      <stop offset="1" stop-color="#0a0c10"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="19" fill="url(#bg)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="18.25" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="url(#g)" stroke-width="2" opacity=".42"/>
+  <circle cx="32" cy="32" r="10.5" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+  <path d="M32 5.2v5.4M32 53.4v5.4M5.2 32h5.4M53.4 32h5.4M13 13l3.8 3.8M47.2 47.2 51 51M51 13l-3.8 3.8M16.8 47.2 13 51" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  <circle cx="27.7" cy="27.4" r="2.1" fill="#efffd0" opacity=".92"/>
+  <path d="M24 37.5c2.2 2.4 5 3.6 8 3.6s5.8-1.2 8-3.6" fill="none" stroke="#e7ffc2" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

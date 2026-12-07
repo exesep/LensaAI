@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0e">
+  <title>Download semua file web · Lensa</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .download-page { width: min(760px, 100%); padding: 30px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); box-shadow: var(--shadow); }
+    .download-page h1 { margin: 8px 0 12px; font-size: clamp(24px, 4vw, 38px); }
+    .download-page p { color: var(--muted); line-height: 1.65; }
+    .download-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 24px; padding: 13px 18px; border-radius: 13px; background: var(--accent); color: #080a0e; font-weight: 750; }
+    .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+    .download-card { padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+    .download-card h2 { margin: 0 0 8px; font-size: 13px; color: var(--text); }
+    .download-card p, .download-card li { color: var(--muted-2); font-size: 12px; line-height: 1.55; }
+    .download-card ul { margin: 0; padding-left: 18px; }
+    .download-page pre { overflow-x: auto; padding: 13px; border-radius: 12px; background: var(--bg); color: var(--text-soft); }
+    .download-page .back-link { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="download-page">
+    <p class="eyebrow">Lensa · paket source web</p>
+    <h1>Download semua file web ini</h1>
+    <p>
+      Unduh satu file <strong>ZIP</strong> berisi backend, frontend, aset, README, lisensi,
+      dan konfigurasi awal Lensa. Semua ditenagai Python standard library + OpenCode;
+      tidak perlu pip, npm, Node, atau Bun untuk aplikasi Lensa.
+    </p>
+
+    <a class="download-button" href="/api/download-all" download="lensa-web-1.0.0.zip">
+      <span aria-hidden="true">↓</span>
+      Download ZIP semua file
+    </a>
+
+    <div class="download-grid">
+      <section class="download-card">
+        <h2>Isi paket</h2>
+        <ul>
+          <li><code>server.py</code> — backend + proxy OpenCode</li>
+          <li><code>public/</code> — HTML, CSS, JS, logo</li>
+          <li><code>start.sh</code> — script menjalankan</li>
+          <li><code>README.md</code>, <code>LICENSE</code>, <code>VERSION</code></li>
+        </ul>
+      </section>
+      <section class="download-card">
+        <h2>Tidak disertakan</h2>
+        <ul>
+          <li><code>data/</code> — log + kata sandi privat</li>
+          <li><code>workspace/</code> — hasil kerja sesi</li>
+          <li>cache Python + file sesi + upload pribadi</li>
+        </ul>
+      </section>
+    </div>
+
+    <h2>Menjalankan</h2>
+    <pre><code>unzip lensa-web-1.0.0.zip
+cd ai-web
+chmod +x start.sh
+./start.sh</code></pre>
+    <p>Perlu Python 3 + OpenCode yang sudah login. Buka <code>http://localhost:8088</code>.</p>
+    <p><a class="back-link" href="/">← Kembali ke Lensa</a></p>
+  </main>
+</body>
+</html>
